@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iniciar sesión - Admin</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      padding: 36px;
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+    }
+    .sello-login {
+      margin-bottom: 8px;
+    }
+    p.subtitulo { color: #8a7566; margin-top: 4px; margin-bottom: 24px; font-size: 0.9rem; }
+    form { text-align: left; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="sello-login"><span class="sello">Acceso admin</span></div>
+    <h2 style="margin: 8px 0 0;">Panel de Solicitudes</h2>
+    <p class="subtitulo">Ingresa tus credenciales para continuar</p>
+
+    <form id="form-login" novalidate>
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" name="usuario" required autocomplete="username" />
+
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" name="password" required autocomplete="current-password" />
+
+      <button type="submit" class="btn btn-primario" style="width:100%; margin-top:24px;">
+        Entrar
+      </button>
+      <div class="mensaje"></div>
+    </form>
+  </div>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>

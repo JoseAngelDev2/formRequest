@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Solicitudes</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    body { padding: 32px 20px; }
+
+    .encabezado {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      max-width: 1100px;
+      margin: 0 auto 8px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .encabezado h1 { margin: 0; }
+    #usuario-actual { color: #8a7566; font-size: 0.85rem; margin: 4px 0 0; }
+
+    .contadores {
+      display: flex;
+      gap: 10px;
+      max-width: 1100px;
+      margin: 20px auto;
+      flex-wrap: wrap;
+    }
+    .contador-card {
+      background: var(--blanco);
+      border: 1px solid var(--linea);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .contador-card .numero { font-family: var(--fuente-display); font-size: 1.3rem; color: var(--marron-cafe); font-weight: 700; }
+
+    .barra-filtros {
+      max-width: 1100px;
+      margin: 0 auto 20px;
+      background: var(--blanco);
+      border: 1px solid var(--linea);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+    .campo-filtro { display: flex; flex-direction: column; }
+    .campo-filtro label { margin: 0 0 4px; font-size: 0.78rem; }
+    .campo-filtro input, .campo-filtro select {
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--linea);
+      font-size: 0.88rem;
+    }
+    .filtros-tipo { display: flex; gap: 6px; }
+    .filtros-tipo button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--linea);
+      background: var(--blanco);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: #8a7566;
+    }
+    .filtros-tipo button.activo { background: var(--marron-suave); color: var(--blanco); border-color: var(--marron-suave); }
+
+    table {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: var(--blanco);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--sombra-suave);
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--linea);
+      font-size: 0.88rem;
+    }
+    th { background: #fbf4ec; font-weight: 700; color: var(--marron-cafe); }
+    tr:last-child td { border-bottom: none; }
+
+    .vacio {
+      text-align: center;
+      color: #a0897a;
+      padding: 50px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .paginacion {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin: 20px auto;
+      max-width: 1100px;
+    }
+    .paginacion span { font-size: 0.85rem; color: #8a7566; }
+  </style>
+</head>
+<body>
+
+  <div class="encabezado">
+    <div>
+      <h1>Panel de Solicitudes</h1>
+      <p id="usuario-actual"></p>
+    </div>
+    <button class="btn btn-secundario" id="btn-logout">Cerrar sesión</button>
+  </div>
+
+  <div class="contadores" id="contadores"></div>
+
+  <div class="barra-filtros">
+    <div class="filtros-tipo" id="filtros-tipo">
+      <button data-tipo="" class="activo">Todos</button>
+      <button data-tipo="retiro">Retiro</button>
+      <button data-tipo="entrega">Entrega</button>
+      <button data-tipo="inventario">Inventario</button>
+    </div>
+
+    <div class="campo-filtro">
+      <label for="filtro-nombre">Buscar por nombre</label>
+      <input type="text" id="filtro-nombre" placeholder="Ej. Juan Pérez" />
+    </div>
+
+    <div class="campo-filtro">
+      <label for="filtro-desde">Desde</label>
+      <input type="date" id="filtro-desde" />
+    </div>
+
+    <div class="campo-filtro">
+      <label for="filtro-hasta">Hasta</label>
+      <input type="date" id="filtro-hasta" />
+    </div>
+
+    <button class="btn btn-exito" id="btn-exportar" style="margin-left:auto;">
+      ⬇ Exportar
+    </button>
+  </div>
+
+  <div id="contenedor-tabla"></div>
+
+  <div class="paginacion" id="paginacion" style="display:none;">
+    <button class="btn btn-secundario" id="btn-anterior">← Anterior</button>
+    <span id="texto-pagina"></span>
+    <button class="btn btn-secundario" id="btn-siguiente">Siguiente →</button>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

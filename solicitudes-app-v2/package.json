@@ -1,0 +1,22 @@
+{
+  "name": "solicitudes-app",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Sistema de solicitudes de Retiro, Entrega e Inventario con login admin y exportación a Excel",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "generar-hash": "node scripts/generarHashPassword.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "exceljs": "^4.4.0",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.0",
+    "mongoose": "^8.5.0"
+  }
+}

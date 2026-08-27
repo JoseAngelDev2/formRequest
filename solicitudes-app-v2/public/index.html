@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistema de Solicitudes</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    body { padding: 40px 20px; display: flex; flex-direction: column; align-items: center; }
+    p.subtitulo { color: #8a7566; margin-top: 4px; margin-bottom: 32px; }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      background: var(--blanco);
+      padding: 6px;
+      border-radius: 12px;
+      border: 1px solid var(--linea);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #8a7566;
+    }
+    .tab-btn.activo { background: var(--marron-suave); color: var(--blanco); }
+
+    .card { padding: 32px; width: 100%; max-width: 420px; }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card h2 { margin: 0; }
+
+    .form-tipo { display: none; }
+    .form-tipo.activo { display: block; }
+  </style>
+</head>
+<body>
+
+  <h1>Sistema de Solicitudes</h1>
+  <p class="subtitulo">Selecciona el tipo de solicitud y completa el formulario</p>
+
+  <div class="tabs">
+    <button class="tab-btn activo" data-tipo="retiro">Retiro</button>
+    <button class="tab-btn" data-tipo="entrega">Entrega</button>
+    <button class="tab-btn" data-tipo="inventario">Inventario</button>
+  </div>
+
+  <div class="card">
+
+    <!-- FORMULARIO: RETIRO -->
+    <form class="form-tipo activo" id="form-retiro" data-tipo="retiro" novalidate>
+      <div class="card-header">
+        <h2>Retiro</h2>
+        <span class="sello retiro">Retiro</span>
+      </div>
+
+      <label for="retiro-nombre">Nombre</label>
+      <input type="text" id="retiro-nombre" name="nombre" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="retiro-piso">Piso</label>
+      <input type="text" id="retiro-piso" name="piso" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="retiro-area">Área</label>
+      <input type="text" id="retiro-area" name="area" list="lista-area" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="retiro-cargo">Cargo</label>
+      <input type="text" id="retiro-cargo" name="cargo" list="lista-cargo" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="retiro-jefe">Jefe inmediato</label>
+      <input type="text" id="retiro-jefe" name="jefeInmediato" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <button type="submit" class="btn btn-primario" style="width:100%; margin-top:24px;">
+        Enviar solicitud
+      </button>
+      <div class="mensaje"></div>
+    </form>
+
+    <!-- FORMULARIO: ENTREGA -->
+    <form class="form-tipo" id="form-entrega" data-tipo="entrega" novalidate>
+      <div class="card-header">
+        <h2>Entrega</h2>
+        <span class="sello entrega">Entrega</span>
+      </div>
+
+      <label for="entrega-nombre">Nombre</label>
+      <input type="text" id="entrega-nombre" name="nombre" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="entrega-piso">Piso</label>
+      <input type="text" id="entrega-piso" name="piso" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="entrega-area">Área</label>
+      <input type="text" id="entrega-area" name="area" list="lista-area" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="entrega-cargo">Cargo</label>
+      <input type="text" id="entrega-cargo" name="cargo" list="lista-cargo" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <button type="submit" class="btn btn-primario" style="width:100%; margin-top:24px;">
+        Enviar solicitud
+      </button>
+      <div class="mensaje"></div>
+    </form>
+
+    <!-- FORMULARIO: INVENTARIO -->
+    <form class="form-tipo" id="form-inventario" data-tipo="inventario" novalidate>
+      <div class="card-header">
+        <h2>Inventario</h2>
+        <span class="sello inventario">Inventario</span>
+      </div>
+
+      <label for="inventario-nombre">Nombre</label>
+      <input type="text" id="inventario-nombre" name="nombre" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="inventario-piso">Piso</label>
+      <input type="text" id="inventario-piso" name="piso" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="inventario-area">Área</label>
+      <input type="text" id="inventario-area" name="area" list="lista-area" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="inventario-cargo">Cargo</label>
+      <input type="text" id="inventario-cargo" name="cargo" list="lista-cargo" required />
+      <span class="error-texto">Este campo es requerido</span>
+
+      <label for="inventario-correo">Correo</label>
+      <input type="email" id="inventario-correo" name="correo" required />
+      <span class="error-texto">Escribe un correo válido</span>
+
+      <button type="submit" class="btn btn-primario" style="width:100%; margin-top:24px;">
+        Enviar solicitud
+      </button>
+      <div class="mensaje"></div>
+    </form>
+
+  </div>
+
+  <!-- Listas de autocompletado compartidas, alimentadas desde la API -->
+  <datalist id="lista-area"></datalist>
+  <datalist id="lista-cargo"></datalist>
+
+  <script src="/js/form.js"></script>
+</body>
+</html>
